@@ -413,7 +413,7 @@ export const en = {
   settingsAbout: 'About',
   about: 'About',
   aboutDeveloperName: 'Developer: xdtbp',
-  aboutProject: 'Project: DaFeiYu',
+  aboutProject: 'Project: deeplink-web',
   aboutWebVersion: 'Web edition · version {version}',
   aboutWebUpdateHint: 'Check GitHub Releases here; the server console also reports new versions at startup.',
   aboutDisclaimer: 'This is a third-party open-source project, not affiliated with or endorsed by DeepSeek.',

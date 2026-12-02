@@ -4,7 +4,7 @@ export const WEB_UI = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>大飞鱼中继</title>
+<title>deeplink Relay</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -119,7 +119,7 @@ export const WEB_UI = `<!DOCTYPE html>
 </head>
 <body>
 <main>
-  <h1>大飞鱼中继</h1>
+  <h1>deeplink Relay</h1>
   <div class="sub" id="sub">连接中…</div>
 
   <section id="login" class="card hidden">

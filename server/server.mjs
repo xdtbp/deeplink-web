@@ -1,5 +1,5 @@
 /**
- * 大肥鱼 Web 端服务（零第三方依赖）
+ * deeplink-web 服务端（零第三方依赖）
  *
  *  1. 托管 web/dist 静态资源（含 SPA 回退）
  *  2. 同源反向代理 DeepSeek 官方接口，支持 SSE 流式响应，避免浏览器 CORS 问题
@@ -201,7 +201,7 @@ const refreshUpdate = async () => {
       const response = await fetch(`https://api.github.com/repos/${UPDATE_REPO}/releases/latest`, {
         headers: {
           Accept: 'application/vnd.github+json',
-          'User-Agent': 'dafeiyu-web',
+          'User-Agent': 'deeplink-web',
           ...(UPDATE_TOKEN ? { Authorization: `Bearer ${UPDATE_TOKEN}` } : {}),
         },
         signal: controller.signal,
@@ -600,7 +600,7 @@ const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff')
 
   if (pathname === '/config.json') {
-    json(res, 200, { name: '大肥鱼 Web', version: VERSION, webAuth: true, apiOrigin: '' })
+    json(res, 200, { name: 'deeplink-web', version: VERSION, webAuth: true, apiOrigin: '' })
     return
   }
   if (pathname === '/webauth/start') {
@@ -664,7 +664,7 @@ server.on('clientError', (error, socket) => {
 })
 
 server.listen(PORT, HOST, () => {
-  log(`大肥鱼 Web 已启动：http://${HOST === '0.0.0.0' ? `127.0.0.1:${PORT}` : `${HOST}:${PORT}`}`)
+  log(`deeplink-web 已启动：http://${HOST === '0.0.0.0' ? `127.0.0.1:${PORT}` : `${HOST}:${PORT}`}`)
   log(`静态资源：${DIST}`)
   log(`上游接口：${UPSTREAM}${SERVER_KEY ? '（已配置服务端 API Key）' : ''}`)
   log(`账号登录：${PUBLIC_ORIGIN || '同源回调'}`)

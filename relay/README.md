@@ -1,4 +1,4 @@
-# 大飞鱼中继（dafeiyu-relay）
+# deeplink Relay（deeplink-relay）
 
 客户端和 DeepSeek 官方 API 之间的一层自建服务：**转发全部接口 + 多端会话同步 + 自带 WebUI**。
 
@@ -17,7 +17,7 @@ node src/server.mjs
 首次启动会自动建库并打印管理员账号（**密码只打印这一次**）：
 
 ```
-大飞鱼中继 0.1.0 已启动：http://0.0.0.0:8443
+deeplink Relay 0.1.0 已启动：http://0.0.0.0:8443
 上游：https://api.deepseek.com（透传客户端 Key）
 数据：/path/to/relay/data/relay.db
 
@@ -77,11 +77,11 @@ RELAY_TLS_CERT=/etc/ssl/relay.crt RELAY_TLS_KEY=/etc/ssl/relay.key node src/serv
 
 ```ini
 [Unit]
-Description=dafeiyu relay
+Description=deeplink relay
 After=network-online.target
 
 [Service]
-WorkingDirectory=/opt/dafeiyu-relay
+WorkingDirectory=/opt/deeplink-relay
 ExecStart=/usr/bin/node src/server.mjs
 Environment=RELAY_PORT=8443
 Environment=RELAY_HOST=127.0.0.1
@@ -104,8 +104,8 @@ CMD ["node", "src/server.mjs"]
 ```
 
 ```bash
-docker build -t dafeiyu-relay .
-docker run -d -p 8443:8443 -v relay-data:/app/data dafeiyu-relay
+docker build -t deeplink-relay .
+docker run -d -p 8443:8443 -v relay-data:/app/data deeplink-relay
 ```
 
 ### Windows

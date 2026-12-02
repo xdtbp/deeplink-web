@@ -415,7 +415,7 @@ export const buildLogText = (): string => {
   const native = nativeLog()
   const parts: string[] = []
 
-  parts.push('=== 大飞鱼 运行日志 ===')
+  parts.push('=== deeplink-web 运行日志 ===')
   parts.push(`导出时间: ${stamp(Date.now())}`)
   parts.push(`本次启动: ${stamp(startedAt)}`)
   parts.push(`应用版本: ${appVersion()}`)
@@ -471,7 +471,7 @@ export const exportLogFile = (): LogExportResult => {
     logError('log', '生成日志失败', error)
     return 'failed'
   }
-  const name = `dafeiyu-log-${fileStamp()}.txt`
+  const name = `deeplink-web-log-${fileStamp()}.txt`
   try {
     const bridge = (
       window as unknown as { AndroidApp?: { saveLog?: (name: string, base64: string) => boolean } }

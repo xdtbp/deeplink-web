@@ -1,4 +1,4 @@
-# 大肥鱼 Web 版（deeplink-web）
+# deeplink-web
 
 本项目基于 <https://github.com/xdtbp/deeplink> 进行移植。
 
@@ -136,7 +136,7 @@ logs\web.log
 install-autostart.vbs
 ```
 
-它会在当前用户的「启动」文件夹创建 `大肥鱼 Web.lnk`，登录 Windows 后无窗口启动。
+它会在当前用户的「启动」文件夹创建 `deeplink-web.lnk`，登录 Windows 后无窗口启动。
 
 取消开机自启：
 

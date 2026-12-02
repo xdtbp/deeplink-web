@@ -22,13 +22,13 @@ foreach ($port in @($webPort, $relayPort)) {
 $pids = $pids | Sort-Object -Unique
 
 if ($pids.Count -eq 0) {
-  Write-Host "No DaFeiYu Web node service found on ports $webPort / $relayPort."
+  Write-Host "No deeplink-web node service found on ports $webPort / $relayPort."
   exit 0
 }
 
 foreach ($processId in $pids) {
   Stop-Process -Id $processId -Force
-  Write-Host "Stopped DaFeiYu Web node process $processId"
+  Write-Host "Stopped deeplink-web node process $processId"
 }
 
-Write-Host "DaFeiYu Web stopped."
+Write-Host "deeplink-web stopped."

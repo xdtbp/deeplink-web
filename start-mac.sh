@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "============================================"
-echo "  DaFeiYu Web - macOS"
+echo "  deeplink-web - macOS"
 echo "============================================"
 
 if ! command -v node >/dev/null 2>&1; then

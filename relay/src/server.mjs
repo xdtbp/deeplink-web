@@ -1,5 +1,5 @@
 /**
- * 大飞鱼中继服务（MVP）
+ * deeplink Relay 服务（MVP）
  *
  * 职责：
  *  1. 转发 DeepSeek 官方 API（含 SSE 流），客户端不需要把 API Key 放到每台设备上；
@@ -430,7 +430,7 @@ async function webRoutes(req, res, url) {
       version: VERSION,
       secure,
       user: { id: user.id, username: user.username, isAdmin },
-      relayName: store.getSetting('relayName', '大飞鱼中继'),
+      relayName: store.getSetting('relayName', 'deeplink Relay'),
       upstream: upstreamBase(),
       hasServerKey: Boolean(upstreamKey()),
       stats: store.stats(user.id),
@@ -535,7 +535,7 @@ const handler = async (req, res) => {
     }
     if (url.pathname === '/api/v1/relay/info') {
       return json(res, 200, {
-        name: store.getSetting('relayName', '大飞鱼中继'),
+        name: store.getSetting('relayName', 'deeplink Relay'),
         version: VERSION,
         authRequired: true,
         serverTime: Date.now(),
@@ -572,7 +572,7 @@ const server = secure
 server.requestTimeout = 0
 server.headersTimeout = 60_000
 server.listen(PORT, HOST, () => {
-  console.log(`大飞鱼中继 ${VERSION} 已启动：${secure ? 'https' : 'http'}://${HOST}:${PORT}`)
+  console.log(`deeplink Relay ${VERSION} 已启动：${secure ? 'https' : 'http'}://${HOST}:${PORT}`)
   console.log(`上游：${upstreamBase()}${upstreamKey() ? '（使用服务端 API Key）' : '（透传客户端 Key）'}`)
   console.log(`数据：${DATA}`)
   if (store.bootstrap) {

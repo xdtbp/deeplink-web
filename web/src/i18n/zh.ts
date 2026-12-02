@@ -411,7 +411,7 @@ export const zh = {
   settingsAbout: '关于软件',
   about: '关于',
   aboutDeveloperName: '开发者：xdtbp',
-  aboutProject: '项目：DaFeiYu',
+  aboutProject: '项目：deeplink-web',
   aboutWebVersion: '网页版 · 版本 {version}',
   aboutWebUpdateHint: '可在这里检查 GitHub Release；服务端命令行也会在启动时提醒新版本。',
   aboutDisclaimer: '本软件为第三方开源项目，与 DeepSeek 官方无关，未获得官方背书。',

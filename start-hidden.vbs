@@ -8,7 +8,7 @@ Set fso = CreateObject("Scripting.FileSystemObject")
 root = fso.GetParentFolderName(WScript.ScriptFullName)
 bat = fso.BuildPath(root, "start-hidden.bat")
 If Not fso.FileExists(bat) Then
-  MsgBox "找不到 start-hidden.bat：" & bat, 16, "大肥鱼 Web"
+  MsgBox "找不到 start-hidden.bat：" & bat, 16, "deeplink-web"
   WScript.Quit 1
 End If
 

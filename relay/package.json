@@ -1,9 +1,9 @@
 {
-  "name": "dafeiyu-relay",
+  "name": "deeplink-relay",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "大飞鱼中继：API 转发 + 多端会话同步 + WebUI",
+  "description": "deeplink Relay：API 转发 + 多端会话同步 + WebUI",
   "engines": {
     "node": ">=22.5"
   },

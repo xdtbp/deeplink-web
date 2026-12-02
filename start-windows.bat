@@ -3,7 +3,7 @@ setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 
 echo ============================================
-echo   DaFeiYu Web - Windows
+echo   deeplink-web - Windows
 echo ============================================
 
 where node >nul 2>nul
@@ -48,7 +48,7 @@ if "%START_RELAY%"=="1" (
   if "%DS_HIDDEN%"=="1" (
     start "" /b "%~dp0relay\start-relay.bat"
   ) else (
-    start "DaFeiYu Relay" "%~dp0relay\start-relay.bat"
+    start "deeplink Relay" "%~dp0relay\start-relay.bat"
   )
 ) else (
   echo [3/3] Relay skipped ^(set START_RELAY=1 to enable^).
