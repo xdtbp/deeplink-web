@@ -1,0 +1,14 @@
+{
+  "name": "dafeiyu-relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "大飞鱼中继：API 转发 + 多端会话同步 + WebUI",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs"
+  }
+}
