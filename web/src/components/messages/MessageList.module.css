@@ -1,39 +1,30 @@
+/*
+ * 外层只负责布局：消息滚动区占满剩余高度，输入框固定在其下方。
+ * 输入框必须放在滚动区之外，不能靠 sticky 贴在滚动内容底部：
+ * 短会话时 sticky 会被父级高度限制，长会话时又会跟着内容走。
+ */
 .container {
   position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow: hidden;
   /* 只把纵向手势交给浏览器，横向留给侧边栏跟手 */
   touch-action: pan-y;
-  /* 滚动完全由 JS 控制，关掉浏览器自动锚定，避免流式输出时与贴底逻辑互相拉扯 */
-  overflow-anchor: none;
-  scrollbar-gutter: stable both-edges;
-  scrollbar-color: var(--scroll-color) transparent;
 }
 
 .scroll {
-  display: contents;
-}
-
-@media not all and (min-width: 768px) {
-  .container {
-    overflow: hidden;
-    scrollbar-gutter: auto;
-  }
-
-  .scroll {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    overflow-anchor: none;
-    touch-action: pan-y;
-    scrollbar-color: var(--scroll-color) transparent;
-  }
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  /* 贴底由 JS 控制，关掉浏览器自动锚定，避免流式输出时两边抢滚动位置 */
+  overflow-anchor: none;
+  scrollbar-gutter: stable both-edges;
+  scrollbar-color: var(--scroll-color) transparent;
+  touch-action: pan-y;
 }
 
 .column {
@@ -51,6 +42,15 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 160px;
   }
+}
+
+/* 输入框区固定在底部，不参与消息滚动 */
+.footer {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 10;
+  width: 100%;
+  background: var(--dsw-alias-bg-base);
 }
 
 /* 移动端消息间距更宽松 */
