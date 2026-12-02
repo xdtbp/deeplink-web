@@ -43,7 +43,7 @@ const initial: AccountState = {
 
 export const useAccount = create<AccountState>(() => ({ ...initial }))
 
-const ACCOUNT_KEY = 'dafeiyu:web-account'
+const ACCOUNT_KEY = 'deeplink-web:account'
 
 type WebAccount = {
   token: string
@@ -101,7 +101,7 @@ const webBridge: NativeAuthBridge = {
       n.toString(16).padStart(2, '0')
     ).join('')
     // 与安卓端一致：设备 ID 本机持久化，换码时一起提交
-    const deviceKey = 'dafeiyu:web-device-id'
+    const deviceKey = 'deeplink-web:device-id'
     let deviceId = localStorage.getItem(deviceKey) ?? ''
     if (!deviceId) {
       deviceId =
