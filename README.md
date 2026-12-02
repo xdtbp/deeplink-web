@@ -61,6 +61,39 @@ ds_web/
 - **本地数据**：会话与附件保存在浏览器 IndexedDB；设置、身份、同步游标保存在 localStorage。
 - **更新**：根目录 `version.json` 是版本唯一来源，构建时注入页面，服务端也读取同一份。
 
+### 中继服务器参与的工作结构
+
+```mermaid
+flowchart LR
+  subgraph Client["浏览器 / 移动端"]
+    UI["deeplink-web 前端<br/>会话 / 设置 / 草稿"]
+    IDB[("IndexedDB<br/>会话正文 / 附件")]
+  end
+
+  subgraph Local["本机 Node 服务"]
+    WEB["server/server.mjs<br/>静态托管 + API 代理 + OAuth"]
+  end
+
+  subgraph Relay["deeplink-relay-server"]
+    RS["中继 API<br/>请求转发 / 会话同步 / 文件归档"]
+    RDB[("中继数据库<br/>会话 rev / 设备令牌 / 存储")]
+    RUI["中继 WebUI<br/>账号令牌 / 用量 / 存储"]
+  end
+
+  UP["DeepSeek 官方 API"]
+
+  UI -->|"页面、静态资源与 OAuth 回调"| WEB
+  WEB -->|"直连模式：/anthropic 等反向代理"| UP
+  UI --- IDB
+  UI <-->|"增量索引 / 正文 / SSE 实时变更"| RS
+  UI -.->|"附件上传与短期票据下载"| RS
+  RS -->|"账号或 API Key"| UP
+  RS --- RDB
+  RUI --- RDB
+```
+
+直连模式下只走「浏览器 → `server/server.mjs` → DeepSeek」；启用中继后，会话同步、附件归档与多设备实时事件改走 `deeplink-relay-server`，网页端本身仍由 `server/server.mjs` 托管。
+
 ## 快速开始
 
 需要 Node.js 18+，推荐 22+；使用中继时建议 Node.js 22.5+。
